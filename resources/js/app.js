@@ -18,7 +18,23 @@ console.log("✅ Echo instance:", window.Echo);
 
 window.Echo.channel('chat-room')
     .listen('.message.sent', (e) => {
-        const div = document.createElement('div');
+        /* const div = document.createElement('div');
         div.textContent = e.message;
-        messages.appendChild(div);
+        messages.appendChild(div); */
+        addMessage(e.message);
     });
+
+function addMessage(text) {
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('message');
+
+    const now = new Date();
+    const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    msgDiv.innerHTML = `
+        ${text}
+        <span class="time">${timeString}</span>
+      `;
+    messages.appendChild(msgDiv);
+    messages.scrollTop = messages.scrollHeight;
+}
