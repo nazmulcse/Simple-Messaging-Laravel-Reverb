@@ -1,0 +1,21 @@
+version: '3.9'
+
+services:
+  reverb:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel_reverb_ws
+    command: php artisan reverb:start
+    working_dir: /var/www
+    ports:
+      - "9800:8080"
+    volumes:
+      - ./:/var/www
+    restart: always
+    networks:
+      - laravel_reverb_ws
+
+networks:
+  laravel_reverb_ws:
+    driver: bridge
